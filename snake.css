@@ -1,0 +1,117 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+:root {
+    --bg: #0a0a0f;
+    --green: #39ff14;
+    --grid: rgba(57, 255, 20, 0.05);
+    --glow: 0 0 10px #39ff14, 0 0 20px #39ff14, 0 0 40px #39ff14;
+    --glow-soft: 0 0 6px #39ff14, 0 0 12px rgba(57, 255, 20, 0.4);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg);
+    background-image:
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 30px 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    font-family: 'Press Start 2P', monospace;
+    color: var(--green);
+}
+
+body::before {
+    content: 'SNAKE';
+    position: fixed;
+    top: 30px;
+    font-size: 2rem;
+    letter-spacing: 0.3em;
+    text-shadow: var(--glow);
+    animation: flicker 4s infinite;
+}
+
+#score {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    margin-bottom: 20px;
+    text-shadow: var(--glow-soft);
+}
+
+#score::before {
+    content: 'SCORE: ';
+    color: var(--green);
+}
+
+#gameCanvas {
+    display: block;
+    border: 2px solid var(--green);
+    box-shadow: var(--glow), inset 0 0 30px rgba(57, 255, 20, 0.03);
+    image-rendering: pixelated;
+}
+
+#deathModal {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--bg);
+    border: 2px solid var(--green);
+    box-shadow: var(--glow);
+    padding: 40px;
+    text-align: center;
+    z-index: 100;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+#deathModal.visible {
+    display: flex;
+}
+
+#deathTitle {
+    font-size: 1.2rem;
+    text-shadow: var(--glow);
+    animation: flicker 2s infinite;
+}
+
+#finalScore {
+    font-size: 0.6rem;
+    color: var(--green-dim);
+    letter-spacing: 0.1em;
+}
+
+#playAgain {
+    margin-top: 10px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.6rem;
+    color: var(--bg);
+    background: var(--green);
+    border: none;
+    padding: 12px 20px;
+    cursor: pointer;
+    letter-spacing: 0.1em;
+    transition: box-shadow 0.2s;
+}
+
+#playAgain:hover {
+    box-shadow: var(--glow);
+}
+
+@keyframes flicker {
+    0%, 95%, 100% { opacity: 1; }
+    96% { opacity: 0.6; }
+    97% { opacity: 1; }
+    98% { opacity: 0.4; }
+    99% { opacity: 1; }
+}

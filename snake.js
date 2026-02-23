@@ -14,6 +14,7 @@ let snake = [
 ];
 
 let score = 0;
+let changingDirection = false;
 
 // Velocity
 let dx = 10
@@ -33,6 +34,9 @@ function changeDirection(event) {
     // const RIGHT_KEY = 39;
     // const UP_KEY = 38;
     // const DOWN_KEY = 40;
+
+    if (changingDirection) return;
+    changingDirection = true;
 
     // If using event.key which is modern replacement
     const LEFT_KEY = "ArrowLeft";
@@ -131,16 +135,17 @@ function didGameEnd() {
 
 // Clear canvas function
 function clearCanvas() {
-    ctx.fillStyle = 'white';
-    ctx.strokeStyle = 'black';
+    ctx.fillStyle = '#0a0a0f';
+    ctx.strokeStyle = '#39ff14';
     ctx.fillRect(0, 0, gameCanvas.width, gameCanvas.height)
     ctx.strokeRect(0, 0, gameCanvas.width, gameCanvas.height)
 }
 
 function main() {
-    if (didGameEnd()) return console.log("YOU DIED!");
+    if (didGameEnd()) return showDeathScreen();
     setTimeout(
         function onTick() {
+            changingDirection = false;
             clearCanvas(); // clears the canvas
             drawFood();
             advanceSnake(); // moves the snake forward
@@ -152,6 +157,34 @@ function main() {
 createFood()
 main();
 document.addEventListener('keydown', changeDirection)
+
+
+// Add these two functions at the bottom of snake.js
+function showDeathScreen() {
+    const modal = document.getElementById("deathModal");
+    const finalScore = document.getElementById("finalScore");
+    finalScore.innerHTML = "FINAL SCORE: " + score;
+    modal.classList.add("visible");
+}
+
+function restartGame() {
+    // Reset all variables
+    snake = [
+        {x: 150, y: 150},
+        {x: 140, y: 150},
+        {x: 130, y: 150},
+        {x: 120, y: 150},
+        {x: 110, y: 150}
+    ];
+    score = 0;
+    dx = 10;
+    dy = 0;
+    changingDirection = false;
+    document.getElementById("score").innerHTML = 0;
+    document.getElementById("deathModal").classList.remove("visible");
+    createFood();
+    main();
+} 
 
 
 
